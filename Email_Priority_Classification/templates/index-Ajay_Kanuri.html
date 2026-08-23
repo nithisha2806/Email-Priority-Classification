@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Smart Email Management System</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📧 Smart Email Management System</h1>
+
+<p>Upload a .txt file (One email per line)</p>
+
+<form method="POST" enctype="multipart/form-data">
+
+<input type="file" name="file" required>
+
+<br><br>
+
+<button type="submit">Upload & Analyze</button>
+
+</form>
+
+
+{% if summary %}
+
+<h2>📊 Email Priority Summary</h2>
+
+<div class="cards">
+
+<div class="card total">
+<h3>Total Emails</h3>
+<p>{{summary.total}}</p>
+</div>
+
+<div class="card high">
+<h3>High Priority</h3>
+<p>{{summary.high}}</p>
+</div>
+
+<div class="card medium">
+<h3>Medium Priority</h3>
+<p>{{summary.medium}}</p>
+</div>
+
+<div class="card low">
+<h3>Low Priority</h3>
+<p>{{summary.low}}</p>
+</div>
+
+</div>
+
+
+<h2>📊 Visualization Dashboard</h2>
+
+<canvas id="chart"></canvas>
+
+<script>
+
+var ctx = document.getElementById('chart');
+
+new Chart(ctx, {
+
+type: 'bar',
+
+data: {
+
+labels: ['High','Medium','Low'],
+
+datasets: [{
+
+label: 'Email Priority',
+
+data: {{ chart_data }},
+
+backgroundColor: ['#e74c3c','#f1c40f','#2ecc71']
+
+}]
+
+}
+
+});
+
+</script>
+
+
+<h2>🚨 High Priority Emails</h2>
+
+<ul>
+
+{% for email in high_emails %}
+<li>{{email}}</li>
+{% endfor %}
+
+</ul>
+
+
+<h2>📂 Email Categories</h2>
+
+<ul>
+
+{% for key,value in categories.items() %}
+<li>{{key}} : {{value}}</li>
+{% endfor %}
+
+</ul>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>
